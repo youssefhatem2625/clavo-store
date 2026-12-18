@@ -1,12 +1,26 @@
 export const BADGE_TONE_CLASSES = {
-  dark: 'bg-clavo-dark text-clavo-cream',
-  burgundy: 'bg-clavo-burgundy text-clavo-cream',
-  amber: 'bg-amber-700 text-white',
-  sky: 'bg-clavo-olive text-clavo-cream',
-  emerald: 'bg-clavo-olive text-clavo-cream',
-  rose: 'bg-rose-800 text-white',
-  gold: 'bg-clavo-gold text-white',
+  dark: 'bg-clavo-dark text-[#F2E5D5]',
+  burgundy: 'bg-clavo-burgundy text-[#F2E5D5]',
+  amber: 'bg-clavo-gold text-[#221912]',
+  sky: 'bg-clavo-olive text-[#F2E5D5]',
+  emerald: 'bg-clavo-olive text-[#F2E5D5]',
+  rose: 'bg-clavo-burgundy text-[#F2E5D5]',
+  gold: 'bg-clavo-gold text-[#221912]',
 };
+
+export function getStudioImage(slug = '', variant = 'noir') {
+  const s = String(slug || '').toLowerCase();
+  if (s === 'noir') return '/images/prod-noir.jpg';
+  if (s === 'burgundy') return '/images/prod-burgundy.jpg';
+  if (s === 'duo') return '/images/prod-duo.jpg';
+  if (s === 'bridal') return '/images/prod-bridal.jpg';
+  if (s === 'gym-single' || s === 'gym-duo') return '/images/prod-gym.jpg';
+  if (variant === 'burgundy') return '/images/prod-burgundy.jpg';
+  if (variant === 'duo') return '/images/prod-duo.jpg';
+  if (variant === 'bridal') return '/images/prod-bridal.jpg';
+  if (variant === 'gym' || variant === 'gym-duo') return '/images/prod-gym.jpg';
+  return '/images/prod-noir.jpg';
+}
 
 export function formatMoney(amount, currency = 'EGP') {
   const num = Number(amount) || 0;

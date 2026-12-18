@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { X, Minus, Plus, Trash2, Tag, MessageCircle, Copy, Loader2 } from 'lucide-react';
-import BottleSVG from './BottleSVG.jsx';
 import { publicApi } from '../api/client.js';
-import { copyToClipboard, formatMoney } from '../utils/safe.js';
+import { copyToClipboard, formatMoney, getStudioImage } from '../utils/safe.js';
 
 export default function BagDrawer({
   open,
@@ -17,7 +16,6 @@ export default function BagDrawer({
 }) {
   const checkout = settings.checkout || {};
   const currency = checkout.currency || 'EGP';
-  const brandName = settings.brand?.name || 'CLAVO';
 
   const [promoInput, setPromoInput] = useState('');
   const [appliedPromo, setAppliedPromo] = useState(null);
@@ -39,7 +37,6 @@ export default function BagDrawer({
 
   const subtotal = bag.reduce((sum, item) => sum + item.unitPrice * item.qty, 0);
 
-  // Re-validate promo automatically when bag changes
   useEffect(() => {
     if (!appliedPromo?.code) return;
     if (!bag.length) {
@@ -93,7 +90,7 @@ export default function BagDrawer({
         }))
       );
       setAppliedPromo(res);
-      onToast(`${res.code} applied (-${formatMoney(res.discount, currency)})`);
+      onToast(`${res.code} applied (−${formatMoney(res.discount, currency)})`);
     } catch (err) {
       setAppliedPromo(null);
       onToast(err.message || 'Invalid promo code.', 'error');
@@ -174,15 +171,17 @@ export default function BagDrawer({
       aria-modal="true"
       aria-label="Shopping Bag"
       onClick={onClose}
-      className="fixed inset-0 z-50 flex justify-end bg-black/55 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex justify-end bg-black/55 backdrop-blur-xs"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-clavo-ivory w-full max-w-md h-full flex flex-col shadow-2xl border-l border-clavo-border"
+        className="bg-clavo-cream w-full max-w-md h-full flex flex-col shadow-2xl border-l border-clavo-border"
       >
         <div className="px-5 py-4 border-b border-clavo-border flex items-center justify-between">
           <div>
-            <h3 className="font-serif font-semibold text-base text-clavo-dark">Your Bag</h3>
+            <h3 className="font-serif font-medium uppercase tracking-[0.18em] text-base text-clavo-dark">
+              Your Bag
+            </h3>
             <p className="text-[11px] text-clavo-dark/60">
               {bag.reduce((s, i) => s + i.qty, 0)} item(s) selected
             </p>
@@ -191,55 +190,48 @@ export default function BagDrawer({
             type="button"
             onClick={onClose}
             aria-label="Close shopping bag"
-            className="w-8 h-8 rounded-full bg-clavo-sand/80 hover:bg-clavo-sand flex items-center justify-center text-clavo-dark transition"
+            className="w-8 h-8 flex items-center justify-center text-clavo-dark hover:text-clavo-burgundy transition"
           >
-            <X className="w-4 h-4" />
+            <X className="w-5 h-5 stroke-[1.5]" />
           </button>
         </div>
 
         <div className="flex-1 overflow-y-auto p-4 space-y-3">
           {!bag.length ? (
-            <div className="text-center text-xs text-stone-400 py-14 space-y-2">
-              <p className="font-semibold text-stone-500">Your bag is empty.</p>
+            <div className="text-center text-xs text-clavo-dark/55 py-16 space-y-2">
+              <p className="font-serif uppercase tracking-[0.16em] text-clavo-dark/80">
+                Your bag is empty
+              </p>
               <p>Explore the signature collection and add your favorites.</p>
             </div>
           ) : (
             bag.map((item, idx) => {
               const liveProduct = products.find((p) => p.slug === item.slug);
+              const imgSrc =
+                liveProduct?.image || getStudioImage(item.slug, liveProduct?.variant || 'noir');
               return (
                 <div
                   key={`${item.slug}-${item.size}-${item.edition}-${item.note}-${idx}`}
-                  className="flex gap-3 p-2.5 rounded-2xl border border-stone-200 bg-white"
+                  className="flex gap-3 p-3 border border-clavo-border bg-clavo-surface"
                 >
-                  <div className="w-16 h-16 rounded-xl bg-clavo-sand overflow-hidden flex items-center justify-center shrink-0">
-                    {liveProduct?.image ? (
-                      <img
-                        src={liveProduct.image}
-                        alt={item.name}
-                        className="w-full h-full object-cover"
-                      />
-                    ) : (
-                      <BottleSVG
-                        variant={liveProduct?.variant || 'noir'}
-                        brandName={brandName}
-                      />
-                    )}
+                  <div className="w-16 h-16 bg-clavo-sand overflow-hidden shrink-0 border border-clavo-border/70">
+                    <img src={imgSrc} alt={item.name} className="w-full h-full object-cover" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between gap-2">
-                      <div className="text-xs font-bold text-clavo-dark line-clamp-2 leading-snug">
+                      <div className="text-xs font-serif font-medium uppercase tracking-[0.06em] text-clavo-dark line-clamp-2 leading-snug">
                         {item.name}
                       </div>
                       <button
                         type="button"
                         onClick={() => onRemoveItem(idx)}
                         aria-label={`Remove ${item.name}`}
-                        className="text-stone-400 hover:text-rose-600 transition shrink-0"
+                        className="text-clavo-dark/50 hover:text-clavo-burgundy transition shrink-0"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </div>
-                    <div className="text-[10px] text-stone-500 mt-0.5">
+                    <div className="text-[10px] text-clavo-dark/60 mt-0.5">
                       {item.size} • {item.edition}
                     </div>
                     {item.note && (
@@ -248,7 +240,7 @@ export default function BagDrawer({
                       </div>
                     )}
                     <div className="mt-2 flex items-center justify-between">
-                      <span className="text-xs font-extrabold text-clavo-dark">
+                      <span className="text-xs font-bold text-clavo-burgundy">
                         {formatMoney(item.unitPrice * item.qty, currency)}
                       </span>
                       <div className="flex items-center gap-2">
@@ -256,7 +248,7 @@ export default function BagDrawer({
                           type="button"
                           onClick={() => onChangeQty(idx, -1)}
                           aria-label="Decrease quantity"
-                          className="w-6 h-6 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center"
+                          className="w-6 h-6 border border-clavo-border bg-clavo-cream hover:border-clavo-dark flex items-center justify-center"
                         >
                           <Minus className="w-3 h-3" />
                         </button>
@@ -267,7 +259,7 @@ export default function BagDrawer({
                           type="button"
                           onClick={() => onChangeQty(idx, 1)}
                           aria-label="Increase quantity"
-                          className="w-6 h-6 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center"
+                          className="w-6 h-6 border border-clavo-border bg-clavo-cream hover:border-clavo-dark flex items-center justify-center"
                         >
                           <Plus className="w-3 h-3" />
                         </button>
@@ -280,31 +272,31 @@ export default function BagDrawer({
           )}
         </div>
 
-        <div className="p-4 border-t border-clavo-border bg-clavo-cream space-y-3">
+        <div className="p-4 border-t border-clavo-border bg-clavo-surface space-y-3">
           {/* Promo Code */}
           <div>
             <div className="flex gap-2">
               <div className="relative flex-1">
-                <Tag className="w-3.5 h-3.5 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <Tag className="w-3.5 h-3.5 text-clavo-dark/45 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={promoInput}
                   onChange={(e) => setPromoInput(e.target.value)}
                   placeholder={checkout.promoPlaceholder || 'Enter promo code'}
-                  className="w-full pl-8 pr-3 py-2 rounded-xl border border-stone-200 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-clavo-burgundy/30 uppercase"
+                  className="w-full pl-8 pr-3 py-2 border border-clavo-border text-xs bg-clavo-cream text-clavo-dark placeholder:text-clavo-dark/45 focus:outline-none focus:border-clavo-burgundy uppercase"
                 />
               </div>
               <button
                 type="button"
                 disabled={promoLoading}
                 onClick={handleApplyPromo}
-                className="px-4 py-2 rounded-xl bg-clavo-dark text-white text-xs font-bold hover:opacity-90 disabled:opacity-50 transition"
+                className="px-4 py-2 bg-clavo-dark text-[#F2E5D5] text-[11px] uppercase tracking-[0.14em] font-semibold hover:opacity-90 disabled:opacity-50 transition"
               >
                 {promoLoading ? '...' : 'Apply'}
               </button>
             </div>
             {appliedPromo ? (
-              <div className="mt-1.5 flex items-center justify-between text-[11px] bg-emerald-50 border border-emerald-200 text-emerald-800 px-2.5 py-1 rounded-lg">
+              <div className="mt-1.5 flex items-center justify-between text-[11px] bg-clavo-olive/15 border border-clavo-olive/40 text-clavo-dark px-2.5 py-1">
                 <span>
                   <strong>{appliedPromo.code}</strong> applied (−{formatMoney(discount, currency)})
                 </span>
@@ -314,14 +306,14 @@ export default function BagDrawer({
                     setAppliedPromo(null);
                     setPromoInput('');
                   }}
-                  className="font-bold hover:underline"
+                  className="font-bold text-clavo-burgundy hover:underline"
                 >
                   Remove
                 </button>
               </div>
             ) : (
               checkout.promoHint && (
-                <p className="mt-1 text-[10px] text-stone-400">{checkout.promoHint}</p>
+                <p className="mt-1 text-[10px] text-clavo-dark/55">{checkout.promoHint}</p>
               )
             )}
           </div>
@@ -333,37 +325,37 @@ export default function BagDrawer({
               value={custName}
               onChange={(e) => setCustName(e.target.value)}
               placeholder={`Full Name${checkout.requireName ? ' *' : ''}`}
-              className="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-clavo-burgundy/30"
+              className="w-full px-3 py-2 border border-clavo-border text-xs bg-clavo-cream text-clavo-dark placeholder:text-clavo-dark/45 focus:outline-none focus:border-clavo-burgundy"
             />
             <input
               type="tel"
               value={custPhone}
               onChange={(e) => setCustPhone(e.target.value)}
               placeholder={`Phone Number${checkout.requirePhone ? ' *' : ''}`}
-              className="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-clavo-burgundy/30"
+              className="w-full px-3 py-2 border border-clavo-border text-xs bg-clavo-cream text-clavo-dark placeholder:text-clavo-dark/45 focus:outline-none focus:border-clavo-burgundy"
             />
             <input
               type="text"
               value={custAddress}
               onChange={(e) => setCustAddress(e.target.value)}
               placeholder={`Delivery Address & Area${checkout.requireAddress ? ' *' : ''}`}
-              className="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-clavo-burgundy/30"
+              className="w-full px-3 py-2 border border-clavo-border text-xs bg-clavo-cream text-clavo-dark placeholder:text-clavo-dark/45 focus:outline-none focus:border-clavo-burgundy"
             />
           </div>
 
           {/* Totals */}
           <div className="space-y-1 pt-1 text-xs">
-            <div className="flex justify-between text-stone-500">
+            <div className="flex justify-between text-clavo-dark/70">
               <span>Subtotal</span>
               <span>{formatMoney(subtotal, currency)}</span>
             </div>
             {discount > 0 && (
-              <div className="flex justify-between text-emerald-700 font-semibold">
+              <div className="flex justify-between text-clavo-olive font-semibold">
                 <span>Discount ({appliedPromo.code})</span>
                 <span>−{formatMoney(discount, currency)}</span>
               </div>
             )}
-            <div className="flex justify-between text-sm font-extrabold text-clavo-dark pt-1 border-t border-stone-200">
+            <div className="flex justify-between text-sm font-bold text-clavo-burgundy pt-1.5 border-t border-clavo-border">
               <span>Total</span>
               <span>{formatMoney(total, currency)}</span>
             </div>
@@ -373,7 +365,7 @@ export default function BagDrawer({
             type="button"
             disabled={submitting || !bag.length}
             onClick={() => submitOrder('whatsapp')}
-            className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-sm bg-clavo-olive text-clavo-cream text-xs font-semibold uppercase tracking-[0.14em] hover:opacity-90 disabled:opacity-50 transition shadow"
+            className="w-full inline-flex items-center justify-center gap-2 py-3 bg-clavo-olive text-[#F2E5D5] text-xs font-medium uppercase tracking-[0.18em] hover:opacity-90 disabled:opacity-50 transition"
           >
             {submitting ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -388,7 +380,7 @@ export default function BagDrawer({
               type="button"
               disabled={submitting || !bag.length}
               onClick={() => submitOrder('copy')}
-              className="w-full inline-flex items-center justify-center gap-1.5 py-2 rounded-full border border-stone-300 text-stone-700 text-[11px] font-semibold hover:bg-white disabled:opacity-50 transition"
+              className="w-full inline-flex items-center justify-center gap-1.5 py-2 border border-clavo-dark/35 text-clavo-dark text-[11px] uppercase tracking-[0.14em] font-medium hover:bg-clavo-cream disabled:opacity-50 transition"
             >
               <Copy className="w-3.5 h-3.5" />
               <span>Copy Order Summary</span>

@@ -3,21 +3,22 @@
 @tailwind utilities;
 
 :root {
-  --color-primary: #4f1219;
-  --color-primary-dark: #2a080c;
-  --color-olive: #3d4024;
-  --color-dark: #231a14;
-  --color-cream: #f3e7d8;
-  --color-sand: #e5d3bd;
-  --color-ivory: #faf4ec;
-  --color-border: #decbb6;
-  --color-gold: #a68652;
+  --color-primary: #4b0f18;
+  --color-primary-dark: #2a080d;
+  --color-olive: #36391f;
+  --color-dark: #221912;
+  --color-cream: #efe1d0;
+  --color-surface: #e6d4be;
+  --color-sand: #dcc5aa;
+  --color-border: #cab093;
+  --color-gold: #a4834e;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     overflow-x: clip;
+    background-color: var(--color-cream);
   }
 
   body {
@@ -47,33 +48,42 @@
   content: '';
   position: absolute;
   top: 50%;
-  width: 14px;
-  height: 14px;
-  background: var(--color-ivory);
+  width: 12px;
+  height: 12px;
+  background: var(--color-cream);
   border-radius: 50%;
   transform: translateY(-50%);
   z-index: 2;
 }
 
 .vip-ticket::before {
-  left: -7px;
+  left: -6px;
   border-right: 1px solid var(--color-border);
 }
 
 .vip-ticket::after {
-  right: -7px;
+  right: -6px;
   border-left: 1px solid var(--color-border);
 }
 
-.hero-editorial {
-  background-color: var(--color-sand);
-  background-image:
-    radial-gradient(circle at 82% 72%, color-mix(in srgb, var(--color-primary) 26%, transparent) 0%, transparent 48%),
-    radial-gradient(circle at 18% 20%, rgba(255, 250, 243, 0.72) 0%, transparent 52%),
-    linear-gradient(
-      135deg,
-      color-mix(in srgb, var(--color-cream) 72%, var(--color-sand)) 0%,
-      var(--color-sand) 58%,
-      color-mix(in srgb, var(--color-sand) 86%, var(--color-primary)) 100%
+.hero-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(222, 202, 178, 0.96) 0%,
+    rgba(222, 202, 178, 0.84) 40%,
+    rgba(222, 202, 178, 0.25) 68%,
+    rgba(42, 8, 13, 0.08) 100%
+  );
+}
+
+@media (max-width: 639px) {
+  .hero-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(222, 202, 178, 0.93) 0%,
+      rgba(222, 202, 178, 0.72) 52%,
+      rgba(222, 202, 178, 0.14) 85%,
+      transparent 100%
     );
+  }
 }

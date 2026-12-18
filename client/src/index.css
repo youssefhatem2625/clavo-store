@@ -3,23 +3,29 @@
 @tailwind utilities;
 
 :root {
-  --color-primary: #5c1622;
-  --color-primary-dark: #26070c;
-  --color-dark: #141414;
-  --color-cream: #faf6f0;
-  --color-sand: #f1eae0;
-  --color-gold: #c5a059;
+  --color-primary: #4f1219;
+  --color-primary-dark: #2a080c;
+  --color-olive: #3d4024;
+  --color-dark: #231a14;
+  --color-cream: #f3e7d8;
+  --color-sand: #e5d3bd;
+  --color-ivory: #faf4ec;
+  --color-border: #decbb6;
+  --color-gold: #a68652;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {
     background-color: var(--color-cream);
     color: var(--color-dark);
     font-family: 'Inter', system-ui, sans-serif;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
   }
 }
 
@@ -43,7 +49,7 @@
   top: 50%;
   width: 14px;
   height: 14px;
-  background: var(--color-cream);
+  background: var(--color-ivory);
   border-radius: 50%;
   transform: translateY(-50%);
   z-index: 2;
@@ -51,19 +57,23 @@
 
 .vip-ticket::before {
   left: -7px;
-  border-right: 1px solid #e7e5e4;
+  border-right: 1px solid var(--color-border);
 }
 
 .vip-ticket::after {
   right: -7px;
-  border-left: 1px solid #e7e5e4;
+  border-left: 1px solid var(--color-border);
 }
 
-.hero-gradient {
-  background-image: linear-gradient(
-    135deg,
-    var(--color-primary) 0%,
-    color-mix(in srgb, var(--color-primary) 75%, #000000) 52%,
-    var(--color-primary-dark) 100%
-  );
+.hero-editorial {
+  background-color: var(--color-sand);
+  background-image:
+    radial-gradient(circle at 82% 72%, color-mix(in srgb, var(--color-primary) 26%, transparent) 0%, transparent 48%),
+    radial-gradient(circle at 18% 20%, rgba(255, 250, 243, 0.72) 0%, transparent 52%),
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--color-cream) 72%, var(--color-sand)) 0%,
+      var(--color-sand) 58%,
+      color-mix(in srgb, var(--color-sand) 86%, var(--color-primary)) 100%
+    );
 }

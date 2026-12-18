@@ -7,9 +7,12 @@ export default {
         clavo: {
           burgundy: 'var(--color-primary)',
           burgundyDark: 'var(--color-primary-dark)',
+          olive: 'var(--color-olive)',
           dark: 'var(--color-dark)',
           cream: 'var(--color-cream)',
           sand: 'var(--color-sand)',
+          ivory: 'var(--color-ivory)',
+          border: 'var(--color-border)',
           gold: 'var(--color-gold)',
         },
       },

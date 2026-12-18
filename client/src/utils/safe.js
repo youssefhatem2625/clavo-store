@@ -1,11 +1,11 @@
 export const BADGE_TONE_CLASSES = {
-  dark: 'bg-clavo-dark text-white',
-  burgundy: 'bg-clavo-burgundy text-white',
-  amber: 'bg-amber-600 text-white',
-  sky: 'bg-sky-700 text-white',
-  emerald: 'bg-emerald-700 text-white',
-  rose: 'bg-rose-700 text-white',
-  gold: 'bg-clavo-gold text-clavo-dark',
+  dark: 'bg-clavo-dark text-clavo-cream',
+  burgundy: 'bg-clavo-burgundy text-clavo-cream',
+  amber: 'bg-amber-700 text-white',
+  sky: 'bg-clavo-olive text-clavo-cream',
+  emerald: 'bg-clavo-olive text-clavo-cream',
+  rose: 'bg-rose-800 text-white',
+  gold: 'bg-clavo-gold text-white',
 };
 
 export function formatMoney(amount, currency = 'EGP') {
@@ -64,6 +64,7 @@ export function applyThemeVars(theme) {
   const root = document.documentElement;
   if (theme.primary) root.style.setProperty('--color-primary', theme.primary);
   if (theme.primaryDark) root.style.setProperty('--color-primary-dark', theme.primaryDark);
+  if (theme.olive) root.style.setProperty('--color-olive', theme.olive);
   if (theme.dark) root.style.setProperty('--color-dark', theme.dark);
   if (theme.cream) root.style.setProperty('--color-cream', theme.cream);
   if (theme.sand) root.style.setProperty('--color-sand', theme.sand);

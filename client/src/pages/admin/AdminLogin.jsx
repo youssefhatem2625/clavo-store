@@ -24,7 +24,7 @@ export default function AdminLogin({ api, onAuthenticated, onToast }) {
     <div className="min-h-screen flex items-center justify-center bg-clavo-cream p-4">
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-sm bg-white rounded-3xl border border-stone-200 p-7 shadow-xl space-y-4"
+        className="w-full max-w-sm bg-clavo-ivory rounded-3xl border border-clavo-border p-6 sm:p-7 shadow-xl space-y-4"
       >
         <div className="text-center space-y-1.5">
           <div className="w-12 h-12 mx-auto rounded-full bg-clavo-burgundy text-clavo-gold flex items-center justify-center shadow">

@@ -5,24 +5,24 @@ function SingleBottle({ stripColor, brandName }) {
   return (
     <>
       <ellipse cx="38" cy="118" rx="28" ry="5" fill="rgba(0,0,0,0.08)" />
-      <rect x="21" y="4" width="34" height="24" rx="4" fill="#141414" />
+      <rect x="21" y="4" width="34" height="24" rx="4" fill="#231A14" />
       <rect
         x="10"
         y="30"
         width="56"
         height="88"
         rx="10"
-        fill="#EDE4D2"
-        stroke="#d6ccb8"
+        fill="#E9D8C3"
+        stroke="#C9B296"
         strokeWidth="1.5"
       />
-      <rect x="16" y="42" width="44" height="62" rx="2" fill="#FAF6F0" />
+      <rect x="16" y="42" width="44" height="62" rx="2" fill="#FAF4EC" />
       <rect x="16" y="42" width="9" height="62" fill={stripColor} />
       <text
         x="42"
         y="70"
         textAnchor="middle"
-        fill="#141414"
+        fill="#231A14"
         fontFamily="Playfair Display, Georgia, serif"
         fontSize="8.5"
         fontWeight="700"
@@ -50,10 +50,10 @@ export default function BottleSVG({ variant = 'noir', brandName = 'CLAVO', class
     return (
       <svg viewBox="0 0 180 140" className={className} aria-hidden="true">
         <g transform="translate(18,10)">
-          <SingleBottle stripColor="#141414" brandName={brandName} />
+          <SingleBottle stripColor="#231A14" brandName={brandName} />
         </g>
         <g transform="translate(88,10)">
-          <SingleBottle stripColor="#5C1622" brandName={brandName} />
+          <SingleBottle stripColor="#4F1219" brandName={brandName} />
         </g>
       </svg>
     );
@@ -68,15 +68,15 @@ export default function BottleSVG({ variant = 'noir', brandName = 'CLAVO', class
           width="160"
           height="108"
           rx="12"
-          fill="#5C1622"
-          stroke="#C5A059"
+          fill="#4F1219"
+          stroke="#A68652"
           strokeWidth="3"
         />
         <g transform="translate(22,22) scale(0.88)">
-          <SingleBottle stripColor="#141414" brandName={brandName} />
+          <SingleBottle stripColor="#231A14" brandName={brandName} />
         </g>
         <g transform="translate(90,22) scale(0.88)">
-          <SingleBottle stripColor="#5C1622" brandName={brandName} />
+          <SingleBottle stripColor="#4F1219" brandName={brandName} />
         </g>
       </svg>
     );
@@ -114,7 +114,7 @@ export default function BottleSVG({ variant = 'noir', brandName = 'CLAVO', class
     );
   }
 
-  const stripColor = variant === 'burgundy' ? '#5C1622' : '#141414';
+  const stripColor = variant === 'burgundy' ? '#4F1219' : '#231A14';
   return (
     <svg viewBox="0 0 120 140" className={className} aria-hidden="true">
       <g transform="translate(22,8)">

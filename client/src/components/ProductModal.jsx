@@ -51,17 +51,17 @@ export default function ProductModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl max-h-[90vh] overflow-y-auto"
+        className="bg-clavo-ivory w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl max-h-[90vh] overflow-y-auto border border-clavo-border"
       >
-        <div className="flex items-center justify-between pb-3 border-b border-stone-100">
-          <h3 id="product-modal-title" className="font-bold text-base text-clavo-dark pr-4">
+        <div className="flex items-center justify-between pb-3 border-b border-clavo-border/70">
+          <h3 id="product-modal-title" className="font-serif font-semibold text-base text-clavo-dark pr-4">
             {product.name}
           </h3>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close product dialog"
-            className="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center text-stone-600 transition shrink-0"
+            className="w-8 h-8 rounded-full bg-clavo-sand/80 hover:bg-clavo-sand flex items-center justify-center text-clavo-dark transition shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
@@ -156,7 +156,7 @@ export default function ProductModal({
             onAdd(product, currentSize, currentEdition, note.trim());
             onClose();
           }}
-          className="mt-5 w-full py-3 rounded-full bg-clavo-dark text-white text-sm font-bold hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed transition shadow"
+          className="mt-5 w-full py-3 rounded-sm bg-clavo-olive text-clavo-cream text-xs uppercase tracking-[0.14em] font-semibold hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed transition shadow"
         >
           {product.inStock
             ? `Add to Bag • ${formatMoney(finalUnitPrice, currency)}`

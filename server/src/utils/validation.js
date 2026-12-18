@@ -119,6 +119,7 @@ export const settingsSchema = z.object({
     .object({
       primary: safeColor,
       primaryDark: safeColor,
+      olive: safeColor.optional(),
       dark: safeColor,
       cream: safeColor,
       sand: safeColor,

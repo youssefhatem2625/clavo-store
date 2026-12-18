@@ -178,12 +178,12 @@ export default function BagDrawer({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-white w-full max-w-md h-full flex flex-col shadow-2xl"
+        className="bg-clavo-ivory w-full max-w-md h-full flex flex-col shadow-2xl border-l border-clavo-border"
       >
-        <div className="px-5 py-4 border-b border-stone-200 flex items-center justify-between">
+        <div className="px-5 py-4 border-b border-clavo-border flex items-center justify-between">
           <div>
-            <h3 className="font-bold text-base text-clavo-dark">Your Bag</h3>
-            <p className="text-[11px] text-stone-500">
+            <h3 className="font-serif font-semibold text-base text-clavo-dark">Your Bag</h3>
+            <p className="text-[11px] text-clavo-dark/60">
               {bag.reduce((s, i) => s + i.qty, 0)} item(s) selected
             </p>
           </div>
@@ -191,7 +191,7 @@ export default function BagDrawer({
             type="button"
             onClick={onClose}
             aria-label="Close shopping bag"
-            className="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center text-stone-600 transition"
+            className="w-8 h-8 rounded-full bg-clavo-sand/80 hover:bg-clavo-sand flex items-center justify-center text-clavo-dark transition"
           >
             <X className="w-4 h-4" />
           </button>
@@ -227,7 +227,7 @@ export default function BagDrawer({
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between gap-2">
-                      <div className="text-xs font-bold text-clavo-dark truncate">
+                      <div className="text-xs font-bold text-clavo-dark line-clamp-2 leading-snug">
                         {item.name}
                       </div>
                       <button
@@ -280,7 +280,7 @@ export default function BagDrawer({
           )}
         </div>
 
-        <div className="p-4 border-t border-stone-200 bg-stone-50 space-y-3">
+        <div className="p-4 border-t border-clavo-border bg-clavo-cream space-y-3">
           {/* Promo Code */}
           <div>
             <div className="flex gap-2">
@@ -373,7 +373,7 @@ export default function BagDrawer({
             type="button"
             disabled={submitting || !bag.length}
             onClick={() => submitOrder('whatsapp')}
-            className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-full bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 disabled:opacity-50 transition shadow"
+            className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-sm bg-clavo-olive text-clavo-cream text-xs font-semibold uppercase tracking-[0.14em] hover:opacity-90 disabled:opacity-50 transition shadow"
           >
             {submitting ? (
               <Loader2 className="w-4 h-4 animate-spin" />

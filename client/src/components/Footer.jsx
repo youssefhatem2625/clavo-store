@@ -14,10 +14,10 @@ export default function Footer({ settings }) {
   ].filter(Boolean);
 
   return (
-    <footer className="mt-14 border-t border-stone-200 bg-white">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+    <footer className="mt-14 border-t border-clavo-border bg-clavo-ivory">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-clavo-dark/65">
         <div className="text-center sm:text-left space-y-1">
-          <div className="font-serif font-bold text-clavo-dark tracking-[0.16em]">
+          <div className="font-serif font-semibold text-clavo-burgundy tracking-[0.18em]">
             {footer.title || 'CLAVO EAU DE PARFUM'}
           </div>
           <div>

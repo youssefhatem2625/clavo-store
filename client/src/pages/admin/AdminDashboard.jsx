@@ -102,9 +102,9 @@ export default function AdminDashboard({ secretSlug, initialAuth, initialAdmin, 
   const currency = settings?.checkout?.currency || 'EGP';
 
   return (
-    <div className="min-h-screen bg-clavo-cream flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-clavo-cream flex flex-col lg:flex-row overflow-x-clip">
       {/* Sidebar */}
-      <aside className="lg:w-60 bg-white border-b lg:border-b-0 lg:border-r border-stone-200 p-4 flex flex-col gap-4 shrink-0">
+      <aside className="lg:w-60 bg-clavo-ivory border-b lg:border-b-0 lg:border-r border-clavo-border p-3 sm:p-4 flex flex-col gap-3 sm:gap-4 shrink-0">
         <div className="flex items-center justify-between lg:block">
           <div>
             <div className="font-serif font-bold text-lg tracking-[0.12em] text-clavo-dark">

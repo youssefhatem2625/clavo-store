@@ -171,30 +171,31 @@ export default function SettingsTab({ initialSettings, api, onRefresh, onToast }
       </SectionCard>
 
       {/* Theme */}
-      <SectionCard title="Theme Colors" description="Change your storefront palette live.">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+      <SectionCard title="Theme Colors" description="Change your storefront palette live (burgundy, cream, olive, espresso, gold).">
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
           {[
-            ['primary', 'Primary'],
-            ['primaryDark', 'Gradient End'],
-            ['dark', 'Dark Ink'],
-            ['cream', 'Background'],
-            ['sand', 'Card Surface'],
-            ['gold', 'Gold Accent'],
+            ['primary', 'Burgundy'],
+            ['primaryDark', 'Wine Dark'],
+            ['olive', 'Olive CTA'],
+            ['dark', 'Espresso'],
+            ['cream', 'Linen BG'],
+            ['sand', 'Sand Card'],
+            ['gold', 'Gold'],
           ].map(([key, label]) => (
             <label key={key} className="space-y-1 block">
               <span className="text-[11px] font-bold text-stone-600">{label}</span>
               <div className="flex items-center gap-2 border border-stone-200 rounded-xl p-1.5 bg-white">
                 <input
                   type="color"
-                  value={form.theme[key]}
+                  value={form.theme[key] || '#3D4024'}
                   onChange={(e) => setField('theme', key, e.target.value)}
-                  className="w-7 h-7 rounded cursor-pointer border-0 bg-transparent"
+                  className="w-7 h-7 rounded cursor-pointer border-0 bg-transparent shrink-0"
                 />
                 <input
                   type="text"
-                  value={form.theme[key]}
+                  value={form.theme[key] || '#3D4024'}
                   onChange={(e) => setField('theme', key, e.target.value)}
-                  className="w-full text-[11px] font-mono outline-none"
+                  className="w-full min-w-0 text-[11px] font-mono outline-none"
                 />
               </div>
             </label>
